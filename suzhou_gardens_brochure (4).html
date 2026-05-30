@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏州古典园林研学之旅 | Suzhou Classical Gardens Study Tour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-black: #1a1a1a;
+            --warm-white: #faf8f5;
+            --suzhou-green: #2d5a3d;
+            --suzhou-jade: #4a7c59;
+            --suzhou-gold: #c9a84c;
+            --suzhou-red: #8b3a3a;
+            --suzhou-gray: #6b6b6b;
+            --suzhou-light: #f0ebe3;
+            --suzhou-cream: #f5f0e8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', 'Inter', sans-serif;
+            background: var(--warm-white);
+            color: var(--ink-black);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .lang-toggle {
+            position: fixed;
+            top: 24px; right: 24px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            padding: 8px 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .lang-btn {
+            padding: 6px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            color: var(--suzhou-gray);
+        }
+        .lang-btn.active {
+            background: var(--suzhou-green);
+            color: white;
+            box-shadow: 0 2px 8px rgba(45,90,61,0.3);
+        }
+        .nav-dots {
+            position: fixed;
+            right: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .nav-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(45,90,61,0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .nav-dot.active {
+            background: var(--suzhou-green);
+            transform: scale(1.4);
+            box-shadow: 0 0 0 4px rgba(45,90,61,0.15);
+        }
+        section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+        }
+        #hero {
+            background: linear-gradient(135deg, #1a2e1a 0%, #2d5a3d 50%, #1a3a2a 100%);
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.25;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/www.ourchinastory.com/f33499a3346cc4f056fed09828baeb9efe74e0c1.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(201,168,76,0.5);
+            color: var(--suzhou-gold);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            border-radius: 4px;
+        }
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        #philosophy { background: var(--suzhou-cream); }
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--suzhou-gold);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 700;
+            color: var(--ink-black);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+        .section-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--suzhou-gray);
+            margin-bottom: 32px;
+        }
+        .philosophy-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .phil-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--suzhou-green);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .phil-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .phil-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            color: var(--suzhou-green);
+            margin-bottom: 8px;
+        }
+        .phil-card p {
+            font-size: 0.95rem;
+            color: var(--suzhou-gray);
+            line-height: 1.7;
+        }
+        .phil-card .en-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--suzhou-gold);
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+        #sites { background: white; }
+        .sites-container { max-width: 1200px; width: 100%; }
+        .sites-header { text-align: center; margin-bottom: 60px; }
+        .site-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            background: white;
+        }
+        .site-card:nth-child(even) { direction: rtl; }
+        .site-card:nth-child(even) > * { direction: ltr; }
+        .site-image {
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+        .site-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .site-card:hover .site-image img { transform: scale(1.08); }
+        .site-image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 40px 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+        .site-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--suzhou-gold);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .site-info {
+            padding: 40px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .site-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ink-black);
+            margin-bottom: 4px;
+        }
+        .site-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--suzhou-gold);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .site-desc {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--suzhou-gray);
+            margin-bottom: 24px;
+        }
+        .site-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .fact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--suzhou-gray);
+        }
+        .fact-icon {
+            width: 28px; height: 28px;
+            background: var(--suzhou-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            color: var(--suzhou-green);
+        }
+        #spatial {
+            background: linear-gradient(180deg, #1a2e1a 0%, #2d4a35 100%);
+            color: white;
+        }
+        .spatial-container { max-width: 1200px; width: 100%; text-align: center; }
+        .spatial-header { margin-bottom: 50px; }
+        .spatial-header .section-title { color: white; }
+        .spatial-header .section-body {
+            color: rgba(255,255,255,0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .spatial-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .spatial-item {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .spatial-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .spatial-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201,168,76,0.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .spatial-item:hover::before { opacity: 1; }
+        .spatial-item.active-spatial {
+            border-color: var(--suzhou-gold);
+            background: rgba(201,168,76,0.08);
+        }
+        .spatial-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .spatial-item h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: white;
+        }
+        .spatial-item .en {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--suzhou-gold);
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+        .spatial-item p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+        .spatial-detail {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        .spatial-detail.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .detail-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .detail-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .detail-text h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--suzhou-gold);
+        }
+        .detail-text p {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.75);
+        }
+        #activity { background: var(--suzhou-cream); }
+        .activity-container { max-width: 1100px; width: 100%; }
+        .activity-header { text-align: center; margin-bottom: 50px; }
+        .activity-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .activity-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            border-top: 4px solid transparent;
+        }
+        .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-top-color: var(--suzhou-green);
+        }
+        .activity-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--suzhou-gold);
+            opacity: 0.6;
+            margin-bottom: 16px;
+        }
+        .activity-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--ink-black);
+        }
+        .activity-card .en {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--suzhou-gray);
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+        .activity-card p {
+            font-size: 0.95rem;
+            color: var(--suzhou-gray);
+            line-height: 1.7;
+        }
+        #itinerary { background: white; }
+        .itinerary-container { max-width: 1000px; width: 100%; }
+        .itinerary-header { text-align: center; margin-bottom: 50px; }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--suzhou-green), var(--suzhou-gold));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 40px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 16px; height: 16px;
+            background: var(--suzhou-green);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--suzhou-green);
+        }
+        .timeline-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--suzhou-gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .timeline-content {
+            background: var(--suzhou-cream);
+            padding: 24px 28px;
+            border-radius: 16px;
+            border-left: 3px solid var(--suzhou-green);
+        }
+        .timeline-content h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--ink-black);
+        }
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--suzhou-gray);
+            line-height: 1.7;
+        }
+        .timeline-note {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 12px;
+            background: var(--suzhou-green);
+            color: white;
+            font-size: 0.8rem;
+            border-radius: 12px;
+        }
+        #practical {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d4 100%);
+        }
+        .practical-container { max-width: 1000px; width: 100%; }
+        .practical-header { text-align: center; margin-bottom: 50px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .info-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .info-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--ink-black);
+        }
+        .info-card p, .info-card li {
+            font-size: 0.95rem;
+            color: var(--suzhou-gray);
+            line-height: 1.8;
+        }
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info-card li {
+            padding: 6px 0;
+            border-bottom: 1px solid var(--suzhou-light);
+        }
+        .info-card li:last-child { border-bottom: none; }
+        .price-tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 14px;
+            background: var(--suzhou-green);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+        #attribution {
+            background: var(--ink-black);
+            color: white;
+            min-height: auto;
+            padding: 60px 40px;
+        }
+        .attribution-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        .attribution-container h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: var(--suzhou-gold);
+        }
+        .attribution-container p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .attribution-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+        .attribution-badge span {
+            font-size: 0.85rem;
+            color: var(--suzhou-gold);
+        }
+        footer {
+            background: #0f0f0f;
+            padding: 40px;
+            text-align: center;
+        }
+        footer p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.8;
+        }
+        @media (max-width: 900px) {
+            .philosophy-grid, .site-card, .detail-grid, .info-grid { grid-template-columns: 1fr; }
+            .site-card:nth-child(even) { direction: ltr; }
+            .spatial-demo, .activity-cards { grid-template-columns: 1fr; }
+            section { padding: 40px 20px; }
+            .nav-dots { display: none; }
+        }
+        .lang-zh { display: block; }
+        .lang-en { display: none; }
+        body[data-lang="en"] .lang-zh { display: none; }
+        body[data-lang="en"] .lang-en { display: block; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    
+        /* ===== COMPARATIVE STUDY ===== */
+        #comparative {
+            background: var(--suzhou-cream);
+        }
+        .comparative-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+        .comparative-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .compare-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+        .compare-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .compare-table th {
+            background: var(--suzhou-green);
+            color: white;
+            padding: 18px 24px;
+            text-align: left;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .compare-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--suzhou-light);
+            font-size: 0.95rem;
+            color: var(--suzhou-gray);
+            line-height: 1.7;
+        }
+        .compare-table tr:hover td {
+            background: var(--suzhou-cream);
+        }
+        .compare-table .garden-name {
+            font-weight: 600;
+            color: var(--suzhou-green);
+        }
+
+        /* ===== REFLECTION JOURNAL ===== */
+        #journal {
+            background: white;
+        }
+        .journal-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .journal-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .journal-card {
+            background: var(--suzhou-cream);
+            border-radius: 20px;
+            padding: 32px;
+            border-top: 4px solid var(--suzhou-green);
+            transition: all 0.4s ease;
+        }
+        .journal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+        .journal-card .day-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--suzhou-gold);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .journal-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--ink-black);
+        }
+        .journal-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .journal-card li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--suzhou-gray);
+            line-height: 1.6;
+            border-bottom: 1px dashed var(--suzhou-light);
+        }
+        .journal-card li:last-child {
+            border-bottom: none;
+        }
+        .journal-card li::before {
+            content: '✎';
+            margin-right: 8px;
+            color: var(--suzhou-green);
+        }
+
+        /* ===== CRITICAL THINKING ===== */
+        #critical {
+            background: linear-gradient(180deg, #2d4a35 0%, #1a2e1a 100%);
+            color: white;
+        }
+        .critical-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+        .critical-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .debate-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        .debate-box h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--suzhou-gold);
+        }
+        .debate-sides {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .debate-side {
+            padding: 24px;
+            border-radius: 16px;
+        }
+        .debate-side.pro {
+            background: rgba(74,124,89,0.2);
+            border: 1px solid rgba(74,124,89,0.4);
+        }
+        .debate-side.con {
+            background: rgba(139,58,58,0.2);
+            border: 1px solid rgba(139,58,58,0.4);
+        }
+        .debate-side h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+        .debate-side ul {
+            list-style: none;
+            padding: 0;
+        }
+        .debate-side li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+        .debate-side li::before {
+            content: '•';
+            margin-right: 8px;
+            color: var(--suzhou-gold);
+        }
+
+        /* ===== ASSESSMENT RUBRIC ===== */
+        #assessment {
+            background: var(--suzhou-cream);
+        }
+        .assessment-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .assessment-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .rubric-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+        .rubric-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .rubric-table th {
+            background: var(--suzhou-green);
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .rubric-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--suzhou-light);
+            font-size: 0.9rem;
+            color: var(--suzhou-gray);
+            line-height: 1.6;
+        }
+        .rubric-table tr:nth-child(even) td {
+            background: var(--suzhou-cream);
+        }
+        .rubric-table .dimension {
+            font-weight: 600;
+            color: var(--suzhou-green);
+        }
+        .rubric-table .weight {
+            color: var(--suzhou-gold);
+            font-weight: 600;
+        }
+
+        /* ===== EXTENDED READING ===== */
+        #reading {
+            background: white;
+        }
+        .reading-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .reading-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .reading-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .reading-card {
+            background: var(--suzhou-cream);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            border-left: 4px solid transparent;
+        }
+        .reading-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border-left-color: var(--suzhou-green);
+        }
+        .reading-card .book-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        .reading-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--ink-black);
+        }
+        .reading-card .author {
+            font-size: 0.85rem;
+            color: var(--suzhou-gold);
+            margin-bottom: 12px;
+        }
+        .reading-card p {
+            font-size: 0.9rem;
+            color: var(--suzhou-gray);
+            line-height: 1.7;
+        }
+        .reading-card .tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            background: var(--suzhou-green);
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .question-cards, .journal-grid, .reading-grid, .debate-sides {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+</head>
+<body data-lang="zh">
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- Navigation Dots -->
+            <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection('hero')" data-section="hero"></div>
+        <div class="nav-dot" onclick="scrollToSection('philosophy')" data-section="philosophy"></div>
+        <div class="nav-dot" onclick="scrollToSection('sites')" data-section="sites"></div>
+        <div class="nav-dot" onclick="scrollToSection('spatial')" data-section="spatial"></div>
+        <div class="nav-dot" onclick="scrollToSection('activity')" data-section="activity"></div>
+        <div class="nav-dot" onclick="scrollToSection('itinerary')" data-section="itinerary"></div>
+        <div class="nav-dot" onclick="scrollToSection('practical')" data-section="practical"></div>
+        <div class="nav-dot" onclick="scrollToSection('attribution')" data-section="attribution"></div>
+    </div>
+
+<section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">UNESCO World Heritage · 世界文化遗产</div>
+            <h1 class="hero-title">
+                <span class="lang-zh">苏州古典园林</span>
+                <span class="lang-en">Suzhou Classical Gardens</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="lang-zh">空间哲学的三重境界</span>
+                <span class="lang-en">Three Dimensions of Spatial Philosophy</span>
+            </p>
+            <p class="hero-desc">
+                <span class="lang-zh">框景、借景、叠山——走进苏州园林，读懂中国造园的空间智慧。由苏州本地中学生为你设计的研学路线，带你超越"到此一游"的浅层体验。</span>
+                <span class="lang-en">Framed Views, Borrowed Scenery, Rockery Composition — Step into Suzhou gardens and discover the spatial wisdom of Chinese landscape design. A study tour route designed by local Suzhou middle schoolers, taking you beyond the superficial "been there, done that" checklist.</span>
+            </p>
+        </div>
+        <div class="scroll-hint">SCROLL ↓</div>
+    </section>
+
+    <!-- ===== PHILOSOPHY ===== -->
+    <section id="philosophy">
+        <div class="philosophy-grid">
+            <div class="philosophy-text reveal">
+                <div class="section-label">Core Philosophy · 核心理念</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">中国造园的空间哲学</span>
+                    <span class="lang-en">The Spatial Philosophy of Chinese Garden Design</span>
+                </h2>
+                <p class="section-body">
+                    <span class="lang-zh">苏州园林的精髓不在于"巧夺天工"，而在于"以人造境，以境养心"。造园家通过框景、借景、叠山三大手法，在有限的空间内创造出无限的意境，让游人在一步一景中感受"天人合一"的东方美学。</span>
+                    <span class="lang-en">The essence of Suzhou gardens lies not in "surpassing nature's craftsmanship," but in "creating realms through human design, and nurturing the soul through those realms." Garden designers employ three master techniques — framed views, borrowed scenery, and rockery composition — to create infinite meaning within finite space, allowing visitors to experience the Eastern aesthetics of "harmony between heaven and humanity" with every step.</span>
+                </p>
+            </div>
+            <div class="philosophy-cards reveal">
+                <div class="phil-card" onclick="scrollToSection('spatial')">
+                    <div class="en-title">Framed Views (Kuang Jing)</div>
+                    <h3>框景 · 窗中有画</h3>
+                    <p>
+                        <span class="lang-zh">通过月洞门、花窗、廊柱等建筑元素，将园景框定为"天然图画"，实现"尺幅窗，无心画"的意境。</span>
+                        <span class="lang-en">Using moon gates, lattice windows, and corridor columns to frame garden scenery as "natural paintings," achieving the poetic vision of "a window as a scroll, an unintentional painting."</span>
+                    </p>
+                </div>
+                <div class="phil-card" onclick="scrollToSection('spatial')">
+                    <div class="en-title">Borrowed Scenery (Jie Jing)</div>
+                    <h3>借景 · 园外有园</h3>
+                    <p>
+                        <span class="lang-zh">突破围墙界限，将园外远山、塔影、云烟纳入园内视野，拓展空间层次，实现"虽由人作，宛自天开"。</span>
+                        <span class="lang-en">Breaking through wall boundaries to incorporate distant mountains, pagoda silhouettes, and clouds into the garden view, expanding spatial layers to achieve "made by human hands, yet appearing as if from nature."</span>
+                    </p>
+                </div>
+                <div class="phil-card" onclick="scrollToSection('spatial')">
+                    <div class="en-title">Rockery Composition (Die Shan)</div>
+                    <h3>叠山 · 咫尺山林</h3>
+                    <p>
+                        <span class="lang-zh">以太湖石"瘦、漏、皱、透"四品叠造假山，在方寸之间营造峰峦洞壑，让人"疑身在万山中"。</span>
+                        <span class="lang-en">Using Taihu rocks with their four virtues — slender, perforated, wrinkled, and transparent — to create artificial mountains that evoke real peaks and caverns within a tiny space, making visitors feel "as if lost in myriad mountains."</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SITES ===== -->
+    <section id="sites">
+        <div class="sites-container">
+            <div class="sites-header reveal">
+                <div class="section-label">Featured Sites · 精选景点</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">三大名园深度探访</span>
+                    <span class="lang-en">Deep Dive into Three Masterpiece Gardens</span>
+                </h2>
+            </div>
+
+            <!-- Site 1: Humble Administrator's Garden -->
+            <div class="site-card reveal">
+                <div class="site-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ourchinastory.com/f33499a3346cc4f056fed09828baeb9efe74e0c1.jpg" alt="拙政园航拍">
+                    <div class="site-image-overlay">
+                        <span class="site-tag">框景 + 借景典范</span>
+                    </div>
+                </div>
+                <div class="site-info">
+                    <h3 class="site-name">拙政园</h3>
+                    <p class="site-name-en">The Humble Administrator's Garden</p>
+                    <p class="site-desc">
+                        <span class="lang-zh">中国四大名园之首，始建于明正德年间（1509年），占地5.2公顷。园名取自潘岳《闲居赋》"灌园鬻蔬，以供朝夕之膳……此亦拙者之为政也"。全园以水为中心，山水萦绕，厅榭精美，花木繁茂，具有浓郁的江南水乡特色。</span>
+                        <span class="lang-en">First among China's Four Great Gardens, built in 1509 during the Ming Zhengde era, covering 5.2 hectares. The name derives from Pan Yue's "Fu on Leisurely Living": "Irrigating gardens and selling vegetables to supply daily meals... this is the governance of the unskilled." The garden centers on water, with mountains and water intertwined, exquisite halls and pavilions, and lush vegetation, embodying the distinctive charm of Jiangnan water towns.</span>
+                    </p>
+                    <div class="site-facts">
+                        <div class="fact-item">
+                            <div class="fact-icon">📍</div>
+                            <div>
+                                <span class="lang-zh">东北街178号 · 地铁4号线北寺塔站</span>
+                                <span class="lang-en">No. 178 Dongbeijie · Metro Line 4 Beisita Station</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🎫</div>
+                            <div>
+                                <span class="lang-zh">旺季80元 · 淡季70元 · 学生半价</span>
+                                <span class="lang-en">Peak ¥80 · Off-peak ¥70 · Student half-price</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">⏰</div>
+                            <div>
+                                <span class="lang-zh">7:30-17:30（旺季）/ 7:30-17:00（淡季）</span>
+                                <span class="lang-en">7:30-17:30 (Peak) / 7:30-17:00 (Off-peak)</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🌟</div>
+                            <div>
+                                <span class="lang-zh">必看：梧竹幽居圆洞门框景北寺塔、与谁同坐轩扇形窗</span>
+                                <span class="lang-en">Must-see: Moon gate framing Beisita Pagoda, Fan-shaped pavilion windows</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Site 2: Lion Grove Garden -->
+            <div class="site-card reveal">
+                <div class="site-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/q3.itc.cn/bd48c6f45eafcd76e1a1f7dd4ac9a5c8aa11f1e0.jpeg" alt="狮子林假山">
+                    <div class="site-image-overlay">
+                        <span class="site-tag">叠山艺术巅峰</span>
+                    </div>
+                </div>
+                <div class="site-info">
+                    <h3 class="site-name">狮子林</h3>
+                    <p class="site-name-en">The Lion Grove Garden</p>
+                    <p class="site-desc">
+                        <span class="lang-zh">始建于元至正二年（1342年），距今已有680余年历史。园内假山群是中国现存最早的洞壑式假山群唯一遗存，被誉为"假山王国"。假山共有九条路线、21个洞口，横向极尽迂回曲折，竖向力求回环起伏。元代画家倪瓒曾参与造园并绘有《狮子林图》。</span>
+                        <span class="lang-en">Founded in 1342 during the Yuan Zhizheng era, with over 680 years of history. Its rockery complex is the only surviving early cave-and-gully style artificial mountain group in China, acclaimed as the "Kingdom of Rockery." The rockery features 9 pathways and 21 cave openings, with horizontal twists and turns and vertical undulations. Yuan dynasty painter Ni Zan participated in its design and painted "The Lion Grove Garden."</span>
+                    </p>
+                    <div class="site-facts">
+                        <div class="fact-item">
+                            <div class="fact-icon">📍</div>
+                            <div>
+                                <span class="lang-zh">园林路23号 · 紧邻拙政园</span>
+                                <span class="lang-en">No. 23 Yuanlin Road · Adjacent to Humble Administrator's Garden</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🎫</div>
+                            <div>
+                                <span class="lang-zh">旺季40元 · 淡季30元</span>
+                                <span class="lang-en">Peak ¥40 · Off-peak ¥30</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">⏰</div>
+                            <div>
+                                <span class="lang-zh">7:30-17:00</span>
+                                <span class="lang-en">7:30-17:00</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🌟</div>
+                            <div>
+                                <span class="lang-zh">必体验：穿越假山迷宫，感受"人道我居城市里，我疑身在万山中"</span>
+                                <span class="lang-en">Must-experience: Navigate the rockery maze, feel "People say I live in the city, yet I feel lost in myriad mountains"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Site 3: Lingering Garden -->
+            <div class="site-card reveal">
+                <div class="site-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/yayu.net/399703a3278da86cc7e7d2114bb8a2ffea8bd6a8.webp" alt="留园冠云峰">
+                    <div class="site-image-overlay">
+                        <span class="site-tag">太湖石绝品</span>
+                    </div>
+                </div>
+                <div class="site-info">
+                    <h3 class="site-name">留园</h3>
+                    <p class="site-name-en">The Lingering Garden</p>
+                    <p class="site-desc">
+                        <span class="lang-zh">始建于明嘉靖年间，清代更名为"寒碧山庄"。园内"冠云峰"高6.5米，是江南三大太湖石名峰之一，相传为宋代"花石纲"遗物。留园以建筑空间处理精湛著称，厅堂、走廊、粉墙、洞门等建筑与假山、水池、花木巧妙组合，形成"咫尺山林"的空间效果。</span>
+                        <span class="lang-en">Founded during the Ming Jiajing era, renamed "Hanbi Mountain Villa" in the Qing dynasty. Its "Guan Yun Peak" stands 6.5 meters tall, one of the three great Taihu rock masterpieces of Jiangnan, believed to be a relic of the Song dynasty "Flower and Rock Convoy." Lingering Garden is renowned for its masterful spatial arrangement — halls, corridors, white walls, and moon gates combine artfully with rockeries, pools, and vegetation to create the effect of "mountains and forests within arm's reach."</span>
+                    </p>
+                    <div class="site-facts">
+                        <div class="fact-item">
+                            <div class="fact-icon">📍</div>
+                            <div>
+                                <span class="lang-zh">留园路338号 · 地铁2号线石路站</span>
+                                <span class="lang-en">No. 338 Liuyuan Road · Metro Line 2 Shilu Station</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🎫</div>
+                            <div>
+                                <span class="lang-zh">旺季55元 · 淡季45元</span>
+                                <span class="lang-en">Peak ¥55 · Off-peak ¥45</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">⏰</div>
+                            <div>
+                                <span class="lang-zh">7:30-17:30</span>
+                                <span class="lang-en">7:30-17:30</span>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">🌟</div>
+                            <div>
+                                <span class="lang-zh">必看：冠云峰（瘦漏皱透四品俱全）、曲廊漏窗框景</span>
+                                <span class="lang-en">Must-see: Guan Yun Peak (all four virtues), Corridor lattice window framed views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SPATIAL INTERACTIVE ===== -->
+    <section id="spatial">
+        <div class="spatial-container">
+            <div class="spatial-header reveal">
+                <div class="section-label">Interactive Exploration · 互动探索</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">点击探索三大空间手法</span>
+                    <span class="lang-en">Click to Explore Three Spatial Techniques</span>
+                </h2>
+                <p class="section-body">
+                    <span class="lang-zh">苏州园林的造园智慧，藏在这些精妙的空间处理之中。点击下方卡片，深入了解每一种手法的经典案例。</span>
+                    <span class="lang-en">The wisdom of Suzhou garden design lies in these exquisite spatial treatments. Click the cards below to explore each technique's classic examples.</span>
+                </p>
+            </div>
+
+            <div class="spatial-demo reveal">
+                <div class="spatial-item" onclick="showSpatial('kuang')">
+                    <span class="spatial-icon">🖼️</span>
+                    <h3>框景</h3>
+                    <p class="en">Framed Views</p>
+                    <p>
+                        <span class="lang-zh">月洞门 · 花窗 · 廊柱</span>
+                        <span class="lang-en">Moon Gates · Lattice Windows · Columns</span>
+                    </p>
+                </div>
+                <div class="spatial-item" onclick="showSpatial('jie')">
+                    <span class="spatial-icon">🏔️</span>
+                    <h3>借景</h3>
+                    <p class="en">Borrowed Scenery</p>
+                    <p>
+                        <span class="lang-zh">北寺塔 · 远山 · 云烟</span>
+                        <span class="lang-en">Beisita Pagoda · Distant Mountains · Clouds</span>
+                    </p>
+                </div>
+                <div class="spatial-item" onclick="showSpatial('die')">
+                    <span class="spatial-icon">⛰️</span>
+                    <h3>叠山</h3>
+                    <p class="en">Rockery Composition</p>
+                    <p>
+                        <span class="lang-zh">太湖石 · 洞壑 · 九路线</span>
+                        <span class="lang-en">Taihu Rocks · Caves · 9 Pathways</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Detail Panels -->
+            <div id="detail-kuang" class="spatial-detail">
+                <div class="detail-grid">
+                    <div class="detail-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/static.bjd.com.cn/21f7719837740c55da8a4f77de68894a8602a9d0.jpeg" alt="拙政园梧竹幽居圆洞门框景">
+                    </div>
+                    <div class="detail-text">
+                        <h4>
+                            <span class="lang-zh">框景：梧竹幽居的圆洞门</span>
+                            <span class="lang-en">Framed View: Moon Gate at Wuzhu Youju</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">站在拙政园梧竹幽居亭内，透过圆洞门向北望去，远处的北寺塔恰好被框入圆形门洞之中，形成一幅完美的"天然图画"。这正是中国园林"尺幅窗，无心画"意境的极致体现——建筑元素成为画框，自然景色成为画作，人在画中游，画随人移动。</span>
+                            <span class="lang-en">Standing inside the Wuzhu Youju Pavilion in the Humble Administrator's Garden, looking north through the moon gate, the distant Beisita Pagoda is perfectly framed within the circular opening, creating a flawless "natural painting." This epitomizes the Chinese garden concept of "a window as a scroll, an unintentional painting" — architectural elements become the frame, natural scenery becomes the artwork, and visitors move within the painting as the view shifts with every step.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="detail-jie" class="spatial-detail">
+                <div class="detail-grid">
+                    <div class="detail-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/pica.zhimg.com/0c1c23ce5cfa753a6052831cb0621f6a63c7b1c2.jpg" alt="拙政园借景北寺塔">
+                    </div>
+                    <div class="detail-text">
+                        <h4>
+                            <span class="lang-zh">借景：园外之塔，园内之景</span>
+                            <span class="lang-en">Borrowed Scenery: Pagoda Beyond, View Within</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">拙政园的设计者巧妙利用园外的北寺塔（报恩寺塔，高76米，始建于三国时期），通过精心布局的视线走廊，将这座古塔"借"入园内景观。站在见山楼或梧竹幽居远眺，北寺塔仿佛就是园林的一部分。这种"借景"手法突破了围墙的物理界限，在视觉上将园林空间无限延伸，体现了中国造园"虽由人作，宛自天开"的最高境界。</span>
+                            <span class="lang-en">The designers of the Humble Administrator's Garden cleverly utilized the Beisita Pagoda outside the garden (Bao'en Temple Pagoda, 76 meters tall, founded during the Three Kingdoms period), incorporating it into the garden view through carefully planned sightlines. From Jianshan Tower or Wuzhu Youju Pavilion, the pagoda appears to be part of the garden itself. This "borrowed scenery" technique transcends the physical walls, visually extending the garden space infinitely, embodying the highest realm of Chinese garden design: "made by human hands, yet appearing as if from nature."</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="detail-die" class="spatial-detail">
+                <div class="detail-grid">
+                    <div class="detail-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/newticket.szmuseum.com/1c8f2521600c71b926039f6a9290304a348f09c7.png" alt="狮子林假山叠山">
+                    </div>
+                    <div class="detail-text">
+                        <h4>
+                            <span class="lang-zh">叠山：狮子林的洞壑迷宫</span>
+                            <span class="lang-en">Rockery: The Cave Maze of Lion Grove</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">狮子林假山群由元代高僧天如禅师维则的弟子始建于1342年，是中国现存最早的洞壑式假山群唯一遗存。假山用太湖石叠成，遵循"瘦、漏、皱、透"四品标准，共有九条游览路线、21个洞口。游人穿洞而行，左右盘旋，时而登峰巅，时而沉落谷底，仰观满目迭嶂，俯视四面坡差，如入迷宫。乾隆皇帝六游狮子林，赞叹不已，更在圆明园和承德避暑山庄各仿建一座狮子林。</span>
+                            <span class="lang-en">The Lion Grove rockery complex was begun in 1342 by disciples of Yuan dynasty monk Tianru Chan Master Weize, and is the only surviving early cave-and-gully style artificial mountain group in China. Built with Taihu rocks following the four virtues of "slender, perforated, wrinkled, and transparent," it features 9 pathways and 21 cave openings. Visitors navigate through caves, twisting left and right, sometimes reaching peaks, sometimes descending to valleys, looking up at layered cliffs and down at varied slopes — like entering a labyrinth. Emperor Qianlong visited six times in admiration, even building replicas in the Yuanmingyuan and Chengde Mountain Resort.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <!-- ===== ACTIVITY ===== -->
+    <section id="activity">
+        <div class="activity-container">
+            <div class="activity-header reveal">
+                <div class="section-label">Hands-on Experience · 实践体验</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">园林空间美学工作坊</span>
+                    <span class="lang-en">Garden Spatial Aesthetics Workshop</span>
+                </h2>
+            </div>
+
+            <div class="activity-cards">
+                <div class="activity-card reveal">
+                    <div class="activity-num">01</div>
+                    <h3>
+                        <span class="lang-zh">框景摄影挑战</span>
+                        <span class="lang-en">Framed View Photography Challenge</span>
+                    </h3>
+                    <p class="en">Capture the Frame</p>
+                    <p>
+                        <span class="lang-zh">在拙政园寻找3个最佳框景机位（梧竹幽居圆洞门、与谁同坐轩扇形窗、芙蓉榭木质落地罩），用手机拍摄并记录框景元素（门洞形状、前景、背景景物）。讨论：为什么圆形门洞比方形更具美感？</span>
+                        <span class="lang-en">Find 3 best framed view spots in the Humble Administrator's Garden (Wuzhu Youju moon gate, Yu Shui Tong Zuo Xuan fan-shaped window, Furong Xie wooden screen), photograph them and record framing elements. Discussion: Why does a circular gate feel more beautiful than a square one?</span>
+                    </p>
+                </div>
+                <div class="activity-card reveal">
+                    <div class="activity-num">02</div>
+                    <h3>
+                        <span class="lang-zh">假山寻路探险</span>
+                        <span class="lang-en">Rockery Pathfinding Adventure</span>
+                    </h3>
+                    <p class="en">Navigate the Maze</p>
+                    <p>
+                        <span class="lang-zh">分组进入狮子林假山，计时完成"从入口到真趣亭"的最短路径挑战。记录经过的洞口数量和路线选择。讨论：叠山设计如何利用"障景"手法制造空间错觉？为什么假山让人"相见而不可相遇"？</span>
+                        <span class="lang-en">In teams, enter the Lion Grove rockery and time your shortest path challenge from entrance to Zhenqu Pavilion. Record cave openings and route choices. Discussion: How does rockery design use "obscured views" to create spatial illusions? Why do people "see each other yet cannot meet" in the rockery?</span>
+                    </p>
+                </div>
+                <div class="activity-card reveal">
+                    <div class="activity-num">03</div>
+                    <h3>
+                        <span class="lang-zh">太湖石品鉴会</span>
+                        <span class="lang-en">Taihu Rock Appreciation Session</span>
+                    </h3>
+                    <p class="en">Read the Stone</p>
+                    <p>
+                        <span class="lang-zh">在留园冠云峰前，用"瘦、漏、皱、透"四字诀品鉴太湖石。触摸石面纹理，观察光影穿透孔洞的效果。绘制你心中理想的假山草图，标注运用的叠山手法。讨论：石头如何成为"凝固的诗"？</span>
+                        <span class="lang-en">Before the Guan Yun Peak in Lingering Garden, appreciate Taihu rocks using the four-character code: slender, perforated, wrinkled, transparent. Touch the stone textures, observe light passing through holes. Sketch your ideal rockery, labeling techniques used. Discussion: How can a stone become "frozen poetry"?</span>
+                    </p>
+                </div>
+                <div class="activity-card reveal">
+                    <div class="activity-num">04</div>
+                    <h3>
+                        <span class="lang-zh">大学课堂：园林设计体验</span>
+                        <span class="lang-en">University Classroom: Garden Design Lab</span>
+                    </h3>
+                    <p class="en">Learn from the Academics</p>
+                    <p>
+                        <span class="lang-zh">走进苏州大学金螳螂建筑学院或苏州科技大学建筑学院，旁听风景园林系公开课，听教授从学术角度解读"框景、借景、叠山"的空间营造原理。参观园林模型工作室，观看大学生设计成果。在设计教室使用专业绘图工具，尝试绘制一个包含三要素的园林平面草图，与大学生交流设计思路。</span>
+                        <span class="lang-en">Enter Soochow University Jin螳螂 Architecture School or Suzhou University of Science & Technology Architecture School, audit landscape architecture open lectures, hearing professors interpret the spatial principles of "framed views, borrowed scenery, and rockery composition" from an academic perspective. Visit the garden model workshop to see university student design work. In the design studio, use professional drafting tools to draw a garden plan sketch incorporating the three elements, and exchange design ideas with university students.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>    
+    <!-- ===== ITINERARY ===== -->
+    <section id="itinerary">
+        <div class="itinerary-container">
+            <div class="itinerary-header reveal">
+                <div class="section-label">3-Day Itinerary · 三日行程</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">古典园林研学行程</span>
+                    <span class="lang-en">Classical Gardens Study Tour Itinerary</span>
+                </h2>
+            </div>
+
+            <div class="timeline reveal">
+                <!-- Day 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">Day 1 · 框景与借景</div>
+                    <div class="timeline-content">
+                        <h4>
+                            <span class="lang-zh">拙政园深度探访 + 框景摄影挑战</span>
+                            <span class="lang-en">Humble Administrator's Garden · Framed Views & Photography Challenge</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">08:30 入园，沿推荐路线游览（兰雪堂→芙蓉榭→远香堂→荷风四面亭→梧竹幽居→与谁同坐轩→倒影楼）。重点观察梧竹幽居圆洞门框景北寺塔、与谁同坐轩扇形窗的框景效果，理解"尺幅窗，无心画"的空间哲学。下午进行<strong>框景摄影挑战</strong>：寻找3个最佳机位，记录框景元素（门洞形状、前景、背景景物），讨论圆形门洞与方形门洞的美感差异。</span>
+                            <span class="lang-en">08:30 Enter garden, follow recommended route. Focus on the moon gate framing Beisita Pagoda and fan-shaped window effects, understanding the "window as scroll, unintentional painting" spatial philosophy. Afternoon: <strong>Framed View Photography Challenge</strong> — find 3 best spots, record framing elements, and discuss why circular gates feel more beautiful than square ones.</span>
+                        </p>
+                        <span class="timeline-note">
+                            <span class="lang-zh">🎯 研学主题：框景 · 借景 · 空间构图</span>
+                            <span class="lang-en">🎯 Theme: Framed Views · Borrowed Scenery · Spatial Composition</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">Day 2 · 叠山与障景</div>
+                    <div class="timeline-content">
+                        <h4>
+                            <span class="lang-zh">狮子林探险 + 假山寻路挑战 + 大学听课</span>
+                            <span class="lang-en">Lion Grove Adventure · Rockery Maze Challenge · University Lecture</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">09:00 入园，听讲解员介绍狮子林680年历史与禅宗文化背景。随后分组进行<strong>假山寻路探险</strong>：计时挑战从入口到真趣亭的最短路径，记录经过的洞口数量和路线选择，分析"障景"手法如何制造空间错觉。午餐后前往<strong>苏州科技大学建筑学院</strong>，旁听《园林翻译》实践课或风景园林系公开课，听教授讲解"叠山""障景"的空间营造原理。参观学院园林模型工作室，与大学生交流假山设计的学习方法。16:30 返程。</span>
+                            <span class="lang-en">09:00 Enter garden, listen to guide on 680-year history and Zen culture. Team <strong>rockery pathfinding adventure</strong> with timed challenge — record cave openings and analyze how "obscured views" create spatial illusions. After lunch: visit <strong>Suzhou University of Science & Technology Architecture School</strong>, audit the "Garden Translation" practical course or landscape architecture open lecture, hearing professors explain the spatial principles of "rockery" and "obscured views." Visit the garden model workshop and chat with university students about how they learn rockery design. 16:30 Return.</span>
+                        </p>
+                        <span class="timeline-note">
+                            <span class="lang-zh">🎯 研学主题：叠山 · 障景 · 大学课堂</span>
+                            <span class="lang-en">🎯 Theme: Rockery · Obscured Views · University Classroom</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">Day 3 · 品鉴与综合</div>
+                    <div class="timeline-content">
+                        <h4>
+                            <span class="lang-zh">留园品鉴 + 太湖石鉴赏 + 大学设计体验</span>
+                            <span class="lang-en">Lingering Garden Appreciation · Taihu Rock Critique · University Design Lab</span>
+                        </h4>
+                        <p>
+                            <span class="lang-zh">08:30 入园，重点参观冠云峰、瑞云峰、岫云峰三峰奇石，学习"瘦漏皱透"品鉴标准。进行<strong>太湖石品鉴会</strong>：触摸石面纹理，观察光影穿透孔洞的效果，绘制理想假山草图。下午前往<strong>苏州大学金螳螂建筑学院</strong>设计教室，参加园林设计体验课。使用专业绘图工具，在教授指导下尝试绘制一个包含"框景、借景、叠山"三要素的园林平面草图。与大学生讨论：如何用现代设计语言诠释传统造园手法？16:00 返程。</span>
+                            <span class="lang-en">08:30 Enter garden, focus on Guan Yun, Rui Yun, and Xiu Yun peaks, learning the four-virtue appreciation standard. <strong>Taihu Rock Appreciation Session</strong>: touch stone textures, observe light through holes, sketch ideal rockery designs. Afternoon: visit <strong>Soochow University Jin螳螂 Architecture School</strong> design studio for a garden design taster session. Use professional drafting tools to draw a garden plan sketch incorporating "framed views, borrowed scenery, and rockery composition" under professor guidance. Discuss with students: How to interpret traditional garden techniques through modern design language? 16:00 Return.</span>
+                        </p>
+                        <span class="timeline-note">
+                            <span class="lang-zh">🎯 研学主题：品鉴 · 设计 · 大学体验</span>
+                            <span class="lang-en">🎯 Theme: Appreciation · Design · University Experience</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><!-- ===== PRACTICAL INFO ===== -->
+    <section id="practical">
+        <div class="practical-container">
+            <div class="practical-header reveal">
+                <div class="section-label">Visitor Information · 实用信息</div>
+                <h2 class="section-title">
+                    <span class="lang-zh">出行准备指南</span>
+                    <span class="lang-en">Travel Preparation Guide</span>
+                </h2>
+            </div>
+
+            <div class="info-grid reveal">
+                <div class="info-card">
+                    <div class="info-icon">🎫</div>
+                    <h3>
+                        <span class="lang-zh">门票信息</span>
+                        <span class="lang-en">Ticket Information</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">拙政园：旺季80元（4-5月、7-10月）/ 淡季70元</span>
+                            <span class="lang-en">Humble Administrator's: Peak ¥80 (Apr-May, Jul-Oct) / Off-peak ¥70</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">狮子林：旺季40元 / 淡季30元</span>
+                            <span class="lang-en">Lion Grove: Peak ¥40 / Off-peak ¥30</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">留园：旺季55元 / 淡季45元</span>
+                            <span class="lang-en">Lingering Garden: Peak ¥55 / Off-peak ¥45</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">学生凭学生证半价 · 60-69岁老人半价 · 70岁以上免费</span>
+                            <span class="lang-en">Student half-price with ID · Seniors 60-69 half-price · 70+ free</span>
+                        </li>
+                    </ul>
+                    <span class="price-tag">
+                        <span class="lang-zh">建议提前在"君到苏州"公众号预约</span>
+                        <span class="lang-en">Book ahead via "Jun Dao Suzhou" WeChat</span>
+                    </span>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🚇</div>
+                    <h3>
+                        <span class="lang-zh">交通指南</span>
+                        <span class="lang-en">Transportation</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">拙政园/狮子林：地铁4号线北寺塔站4号口，步行约10分钟</span>
+                            <span class="lang-en">Humble Administrator's/Lion Grove: Metro Line 4 Beisita Station Exit 4, 10-min walk</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">留园：地铁2号线石路站1号口，步行约15分钟</span>
+                            <span class="lang-en">Lingering Garden: Metro Line 2 Shilu Station Exit 1, 15-min walk</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">苏州大学（天赐庄校区）：地铁1号线相门站1号口</span>
+                            <span class="lang-en">Soochow University (Tian Ci Zhuang Campus): Metro Line 1 Xiangmen Station Exit 1</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">苏州科技大学（江枫校区）：地铁1号线塔园路站</span>
+                            <span class="lang-en">SUST (Jiangfeng Campus): Metro Line 1 Tayuan Road Station</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">三园之间及高校之间建议步行或骑行（约1-3公里）</span>
+                            <span class="lang-en">Walking or cycling recommended between gardens and universities (1-3 km)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <h3>
+                        <span class="lang-zh">开放时间</span>
+                        <span class="lang-en">Opening Hours</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">拙政园：旺季7:30-17:30 / 淡季7:30-17:00</span>
+                            <span class="lang-en">Humble Administrator's: Peak 7:30-17:30 / Off-peak 7:30-17:00</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">狮子林：7:30-17:00（全年）</span>
+                            <span class="lang-en">Lion Grove: 7:30-17:00 (year-round)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">留园：7:30-17:30（全年）</span>
+                            <span class="lang-en">Lingering Garden: 7:30-17:30 (year-round)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">大学课堂：需提前预约，通常安排在14:00-16:00</span>
+                            <span class="lang-en">University lectures: Advance booking required, usually 14:00-16:00</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">闭园前30分钟停止入园 · 建议游览时长各2-3小时</span>
+                            <span class="lang-en">Entry stops 30 min before closing · Allow 2-3 hours per garden</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🎒</div>
+                    <h3>
+                        <span class="lang-zh">装备建议</span>
+                        <span class="lang-en">What to Bring</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">舒适防滑鞋（园中石板路多、台阶多）</span>
+                            <span class="lang-en">Comfortable non-slip shoes (many stone paths and steps)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">相机/手机 + 充电宝（框景摄影需要充足电量）</span>
+                            <span class="lang-en">Camera/phone + power bank (framed view photography needs power)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">笔记本和铅笔（写生、记录研学心得、大学课堂笔记）</span>
+                            <span class="lang-en">Notebook and pencil (sketching, journaling, university lecture notes)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">学生证（享受门票半价，大学听课身份核验）</span>
+                            <span class="lang-en">Student ID (half-price tickets, university lecture verification)</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">春秋季节最佳（3-5月玉兰海棠 / 9-11月桂花菊花）</span>
+                            <span class="lang-en">Best in spring (Mar-May magnolias) or autumn (Sep-Nov osmanthus)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🏫</div>
+                    <h3>
+                        <span class="lang-zh">高校参访须知</span>
+                        <span class="lang-en">University Visit Guidelines</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">需提前2周联系学校教务处或建筑学院预约公开课旁听</span>
+                            <span class="lang-en">Contact university academic affairs or architecture school 2 weeks ahead to audit open lectures</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">参观模型工作室需有教师陪同，遵守实验室安全规定</span>
+                            <span class="lang-en">Model workshop visits require teacher accompaniment; follow lab safety rules</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">设计体验课需提前准备绘图工具（铅笔、橡皮、直尺），部分学校可提供</span>
+                            <span class="lang-en">Design taster sessions require drafting tools (pencil, eraser, ruler); some schools provide them</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">校园内请保持安静，尊重正常教学秩序</span>
+                            <span class="lang-en">Keep quiet on campus and respect normal teaching order</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📋</div>
+                    <h3>
+                        <span class="lang-zh">研学任务准备</span>
+                        <span class="lang-en">Study Task Preparation</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            <span class="lang-zh">提前阅读《园冶》"相地""立基"篇，了解造园基本原理</span>
+                            <span class="lang-en">Pre-read "Yuan Ye" chapters on "Site Selection" and "Foundation" to understand basic garden principles</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">准备3-5个关于园林空间的问题，用于大学课堂提问</span>
+                            <span class="lang-en">Prepare 3-5 questions about garden space for university classroom discussion</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">下载"君到苏州"APP，提前熟悉三园地图和推荐路线</span>
+                            <span class="lang-en">Download "Jun Dao Suzhou" app to familiarize with garden maps and recommended routes</span>
+                        </li>
+                        <li>
+                            <span class="lang-zh">组建3-4人研学小组，提前分配摄影、记录、绘图等角色</span>
+                            <span class="lang-en">Form 3-4 person study teams, assigning roles for photography, note-taking, sketching in advance</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ===== ATTRIBUTION ===== -->
+    <section id="attribution">
+        <div class="attribution-container">
+            <h2>
+                <span class="lang-zh">AI使用说明与内容来源</span>
+                <span class="lang-en">AI Usage & Content Attribution</span>
+            </h2>
+            <p>
+                <span class="lang-zh">本宣传册由苏州本地中学生团队设计制作，AI工具用于信息验证与英文润色。所有图片均为苏州古典园林实景照片。内容数据来源包括：苏州园林官方网站、百度百科、苏州博物馆、北京日报等权威渠道。</span>
+                <span class="lang-en">This brochure was designed by a team of local Suzhou middle schoolers. AI tools were used for information verification and English polishing. All images are authentic photos of Suzhou classical gardens. Content sourced from: official Suzhou garden websites, Baidu Baike, Suzhou Museum, Beijing Daily, and other authoritative channels.</span>
+            </p>
+            <p>
+                <span class="lang-zh">关键信息核实：拙政园始建于1509年（明正德年间），占地5.2公顷；狮子林始建于1342年（元至正二年），假山有9条路线21个洞口；留园冠云峰高6.5米，为宋代花石纲遗物。门票价格和开放时间截至2026年5月有效。</span>
+                <span class="lang-en">Key facts verified: Humble Administrator's Garden founded 1509 (Ming Zhengde era), 5.2 hectares; Lion Grove founded 1342 (Yuan Zhizheng era), rockery has 9 pathways and 21 openings; Lingering Garden Guan Yun Peak stands 6.5m, Song dynasty relic. Ticket prices and hours valid as of May 2026.</span>
+            </p>
+            <div class="attribution-badge">
+                <span>🤖 AI-Assisted Content · 人类主导创作 · Human-Led Creation</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            <span class="lang-zh">苏州研学大使 · Suzhou Study Tour Ambassador Project</span>
+            <span class="lang-en">Suzhou Study Tour Ambassador Project</span>
+            <br>
+            <span class="lang-zh">古典园林路线 · 框景 · 借景 · 叠山</span>
+            <span class="lang-en">Classical Gardens Route · Framed Views · Borrowed Scenery · Rockery Composition</span>
+            <br><br>
+            © 2026 Designed by Suzhou Middle School Students · UNESCO World Heritage Site
+        </p>
+    </footer>
+
+    <script>
+        // Language toggle
+        function setLang(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Spatial detail toggle
+        function showSpatial(type) {
+            // Hide all details
+            document.querySelectorAll('.spatial-detail').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.spatial-item').forEach(i => i.classList.remove('active-spatial'));
+
+            // Show selected
+            document.getElementById('detail-' + type).classList.add('active');
+            event.currentTarget.classList.add('active-spatial');
+        }
+
+        // Navigation dots update on scroll
+        const sections = ['hero', 'philosophy', 'sites', 'spatial', 'activity', 'itinerary', 'practical', 'attribution'];
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    current = id;
+                }
+            });
+            document.querySelectorAll('.nav-dot').forEach(dot => {
+                dot.classList.toggle('active', dot.dataset.section === current);
+            });
+        });
+
+        // Reveal animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
